@@ -1,0 +1,14 @@
+{
+  "name": "playwright-network-mocking",
+  "version": "1.0.0",
+  "description": "UI Resilience & Network Mocking Test Suite with Playwright page.route() — 500 Errors, Latency, Empty States & GitHub Actions CI/CD",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "author": "Joel Pino",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}
