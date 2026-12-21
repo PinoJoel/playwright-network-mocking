@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FinTech Accounts Dashboard</title>
+</head>
+<body>
+  <h1>Accounts Dashboard</h1>
+  <div id="loading" style="display:none;">Loading accounts...</div>
+  <div id="error" role="alert" style="display:none;"></div>
+  <div id="empty" style="display:none;">No accounts found.</div>
+  <ul id="accounts-list"></ul>
+  <button id="reload-btn" onclick="loadAccounts()">Reload</button>
+
+  <script>
+    async function loadAccounts() {
+      const loading = document.getElementById('loading');
+      const error = document.getElementById('error');
+      const empty = document.getElementById('empty');
+      const list = document.getElementById('accounts-list');
+
+      loading.style.display = 'block';
+      error.style.display = 'none';
+      empty.style.display = 'none';
+      list.innerHTML = '';
+
+      try {
+        const res = await fetch('https://api.demo-bank.local/api/accounts');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const accounts = await res.json();
+        if (accounts.length === 0) {
+          empty.style.display = 'block';
+        } else {
+          for (const acc of accounts) {
+            const li = document.createElement('li');
+            li.textContent = `${acc.type} #${acc.id} — $${acc.balance}`;
+            list.appendChild(li);
+          }
+        }
+      } catch (err) {
+        error.textContent = `Service unavailable (${err.message}). Please retry.`;
+        error.style.display = 'block';
+      } finally {
+        loading.style.display = 'none';
+      }
+    }
+    loadAccounts();
+  </script>
+</body>
+</html>
